@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>World Dance and Synth Studio</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>World Dance and Synth Studio</h1>
+    <p>A music synthesiser and dance tutor you play by touch, learning world dance styles by ear and feel.</p>
+  </header>
+
+  <main>
+    <p id="status" class="status" role="status" aria-live="polite">Ready. Press Play to start the groove.</p>
+
+    <section id="transport" aria-labelledby="transport-heading">
+      <h2 id="transport-heading">Transport and Mode</h2>
+      <div class="button-row">
+        <button type="button" id="play-btn" aria-pressed="false">Play</button>
+        <button type="button" id="tutor-btn" aria-pressed="true">Dance Tutor On</button>
+        <button type="button" id="freestyle-btn" aria-pressed="false">Freestyle Mode Off</button>
+        <button type="button" id="surprise-btn">Trigger Surprise Now</button>
+        <button type="button" id="mirror-btn" aria-pressed="false" aria-controls="mirror-panel">Toggle Mirror Mode</button>
+        <button type="button" id="next-btn">Next Style</button>
+      </div>
+      <p id="now-playing">Current style: Bhangra, South Asia.</p>
+      <p id="difficulty-readout">Difficulty: 2.</p>
+    </section>
+
+    <section id="sliders" aria-labelledby="sliders-heading">
+      <h2 id="sliders-heading">Sliders</h2>
+      <p>All fourteen sliders are saved on this device.</p>
+      <div class="slider-grid" id="slider-grid"></div>
+      <button type="button" id="reset-sliders">Reset All Sliders to Defaults</button>
+    </section>
+
+    <section id="synth" aria-labelledby="synth-heading">
+      <h2 id="synth-heading">Touch-Screen Music Synthesiser</h2>
+      <fieldset>
+        <legend>Synth Voice</legend>
+        <div class="button-row" id="voice-row" role="radiogroup" aria-label="Synth voice"></div>
+      </fieldset>
+      <div class="button-row">
+        <button type="button" id="scale-lock-btn" aria-pressed="true">Scale-Lock On</button>
+        <button type="button" id="chord-btn" aria-pressed="false">Chord Mode Off</button>
+      </div>
+      <h3 id="melody-heading">Melody Pads</h3>
+      <p>Eight pads, keys 1 to 8, tuned to the current dance style.</p>
+      <div class="pad-grid melody" id="melody-pads" role="group" aria-labelledby="melody-heading"></div>
+      <h3 id="drum-heading">Drum Pads</h3>
+      <p>Four pads, keys Q, W, E and R.</p>
+      <div class="pad-grid drums" id="drum-pads" role="group" aria-labelledby="drum-heading"></div>
+      <h3 id="xy-heading">Expression Pad</h3>
+      <p id="xy-help">Optional. Move across the pad to change brightness from left to right, and pitch expression from bottom to top. Arrow keys also work when the pad has focus.</p>
+      <div id="xy-pad" tabindex="0" role="application" aria-label="Expression pad" aria-describedby="xy-help"></div>
+      <p id="xy-readout">Expression: brightness 50, pitch 50.</p>
+    </section>
+
+    <section id="regions" aria-labelledby="regions-heading">
+      <h2 id="regions-heading">World Dance Regions</h2>
+      <p>Tick the regions you want in freestyle and mashup surprises, then choose a style to dance.</p>
+      <div id="region-list"></div>
+    </section>
+
+    <section id="historian" aria-labelledby="historian-heading">
+      <h2 id="historian-heading">Historian's Section</h2>
+      <p>Twenty-four landmark dances from around the world. The default order is Cross-Woven Global, which interleaves continents and centuries.</p>
+      <div class="button-row" role="group" aria-label="Historian order">
+        <button type="button" id="view-cross" aria-pressed="true">Cross-Woven Global</button>
+        <button type="button" id="view-century" aria-pressed="false">By Century</button>
+        <button type="button" id="view-region" aria-pressed="false">By Region</button>
+      </div>
+      <p id="historian-order">Showing Cross-Woven Global order.</p>
+      <ol id="history-list"></ol>
+    </section>
+
+    <section id="mirror-panel" aria-labelledby="mirror-heading" hidden>
+      <h2 id="mirror-heading">Mirror Mode</h2>
+      <p>Optional. Uses the front camera as a mirror, and shows the beat and the current move in large text.</p>
+      <div class="button-row">
+        <button type="button" id="camera-start">Start Front Camera Mirror</button>
+        <button type="button" id="camera-stop">Stop Front Camera Mirror</button>
+      </div>
+      <p id="camera-status">Camera is off.</p>
+      <video id="mirror-video" autoplay muted playsinline aria-label="Front camera mirror" hidden></video>
+      <div id="party-display" aria-hidden="true">
+        <p id="party-beat">Beat 1</p>
+        <p id="party-move">Ready to dance</p>
+      </div>
+    </section>
+
+    <section id="help" aria-labelledby="help-heading">
+      <h2 id="help-heading">How This Works and Known Limits</h2>
+      <p>Press Play to start the backing groove for the current style. With the Dance Tutor on, spoken cues arrive locked to the beat, starting with a beginner breakdown and moving up through the difficulty ramp.</p>
+      <p>The difficulty ramp starts at your Starting difficulty and climbs towards your Peak difficulty at the Ramp speed you choose. Freestyle Mode calls out freestyle prompts instead of set steps. Random surprises arrive at the frequency you set, or whenever you press Trigger Surprise Now.</p>
+      <p>Keyboard shortcuts: Space plays or pauses, D toggles the Dance Tutor, F toggles Freestyle Mode, U triggers a surprise, M toggles Mirror Mode, N moves to the next style, H speaks the history briefing of the current historical dance, 1 to 8 play the melody pads, and Q, W, E and R play the drum pads.</p>
+      <p>All music is synthesised live in your browser. Nothing is recorded, and the camera image never leaves your device.</p>
+      <p>Known limits: this version has been tested in desktop headless Chrome only. It is untested on a physical iPhone or iPad with VoiceOver, and untested on a Pixel 11 with TalkBack. Speech voices, camera permission and audio unlocking can behave differently on those devices. Historical steps marked as reconstructed are informed recreations, not records from written manuals.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>World Dance and Synth Studio, version 1.</p>
+  </footer>
+
+  <script src="data-world.js"></script>
+  <script src="data-history.js"></script>
+  <script src="synth-engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
